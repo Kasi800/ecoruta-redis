@@ -1,0 +1,6 @@
+FROM mysql:8.0
+ENV MYSQL_ROOT_PASSWORD=rootpass
+ENV MYSQL_DATABASE=ecoruta_mysql
+ENV MYSQL_USER=ecoruta_user
+ENV MYSQL_PASSWORD=ecoruta_pass
+EXPOSE 3306

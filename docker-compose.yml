@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  db_mysql:
+    build: ./docker/mysql
+    container_name: ecoruta_mysql
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "ecoruta_user", "-pecoruta_pass"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  db_redis:
+    build: ./docker/redis
+    container_name: ecoruta_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  mysql_data:
+  redis_data:
